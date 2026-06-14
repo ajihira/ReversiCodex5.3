@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>リバーシ Human vs CPU</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>リバーシ Human vs CPU</h1>
+
+    <section class="panel setup">
+      <h2>対局設定</h2>
+      <div class="setup-row">
+        <label for="humanColor">人間の手番</label>
+        <select id="humanColor">
+          <option value="B">先手（黒）</option>
+          <option value="W">後手（白）</option>
+        </select>
+      </div>
+      <div class="setup-row">
+        <label for="cpuLevel">CPUレベル</label>
+        <select id="cpuLevel">
+          <option value="1">Lv1（最弱）</option>
+          <option value="2">Lv2</option>
+          <option value="3" selected>Lv3</option>
+          <option value="4">Lv4</option>
+          <option value="5">Lv5（最強）</option>
+        </select>
+      </div>
+      <div class="button-row">
+        <button id="startBtn">対局開始 / リスタート</button>
+        <button id="undoBtn" disabled>1手戻る</button>
+        <button id="exportBtn" disabled>棋譜出力</button>
+      </div>
+    </section>
+
+    <section class="panel info">
+      <h2>対局情報</h2>
+      <p id="turnInfo">手番: -</p>
+      <p id="scoreInfo">石数: 黒 0 - 白 0</p>
+      <p id="cpuThinkInfo">CPU思考時間（直近）: 0 ms</p>
+      <p id="cpuTotalInfo">CPU思考時間（合計）: 0 ms</p>
+      <p id="resultInfo">結果: -</p>
+    </section>
+
+    <section class="board-wrap panel">
+      <h2>盤面</h2>
+      <div id="board" class="board" aria-label="オセロ盤"></div>
+    </section>
+
+    <section class="panel kifu">
+      <h2>棋譜</h2>
+      <textarea id="kifuOutput" readonly placeholder="ここに棋譜が表示されます"></textarea>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
